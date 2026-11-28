@@ -1,170 +1,363 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moctar Aboubacar — Food Security and Nutrition Analysis</title>
-  <meta name="description" content="Portfolio of Moctar Aboubacar, Regional Head of Food Security and Nutrition Analysis at WFP Eastern and Southern Africa." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moctar Aboubacar</title>
+<meta name="description" content="Moctar Aboubacar, Head of Food Security and Nutrition Analysis at the World Food Programme's Regional Office for Eastern and Southern Africa. Working papers and methods notes on food security measurement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #161616;
+    --text: #333333;
+    --muted: #707070;
+    --rule: #e2e2df;
+    --bar: #f3f3f1;
+    --link: #2c4a6b;
+    --bg: #ffffff;
+    --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --serif: "Source Serif 4", Charter, Georgia, serif;
+    --body: var(--sans);
+  }
+  @media (min-width: 761px) {
+    .about { grid-template-columns: 190px minmax(0, 1fr) !important; }
+    .side { order: -1; }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bar);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar .wrap {
+    display: flex; align-items: baseline; justify-content: space-between;
+    flex-wrap: wrap; gap: 4px 24px;
+    padding-top: 14px; padding-bottom: 14px;
+  }
+  .name { color: var(--ink); font-weight: 600; font-size: 22px; letter-spacing: 0.01em; }
+  .bar nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .bar nav a { color: var(--muted); font-size: 15px; }
+  .bar nav a:hover { color: var(--ink); text-decoration: none; }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 48px;
+    padding: 44px 0 12px;
+  }
+  .about p { margin: 0 0 16px; }
+  .side { font-size: 15px; color: var(--muted); }
+  .photo {
+    width: 132px; height: 132px;
+    background: #e9e9e6; color: #9a9a96;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; margin-bottom: 14px;
+  }
+  .side .role { color: var(--text); margin-bottom: 10px; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li { margin: 2px 0; }
+
+  /* Sections */
+  section { padding: 30px 0 6px; }
+  h2 {
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 0 0 4px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .note { color: var(--muted); font-size: 15px; margin: 10px 0 0; max-width: 68ch; }
+
+  /* Paper grid: two columns, each row shares a top edge */
+  .papers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: start;
+  }
+  .paper { padding: 18px 0 16px; border-bottom: 1px solid var(--rule); align-self: stretch; }
+  .paper h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .meta { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .actions { margin-top: 8px; font-size: 15px; display: flex; gap: 18px; align-items: baseline; }
+  .actions button {
+    font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer;
+  }
+  .actions button:hover { text-decoration: underline; }
+  .actions button::before { content: "+ "; color: var(--muted); }
+  .actions button[aria-expanded="true"]::before { content: "\2212  "; }
+  .abstract { margin: 10px 0 2px; font-size: 15.5px; color: var(--text); }
+  .abstract[hidden] { display: none; }
+  /* Open abstract: a full-width panel under the row. The other paper in the row
+     fades back, the rule under the open paper disappears so title and abstract
+     read as one block, and a line in the margin runs from the title to the end
+     of the abstract. */
+  .abstract-panel {
+    grid-column: 1 / -1; position: relative;
+    font-size: 14.5px; line-height: 1.5; color: var(--text);
+    padding: 2px 0 18px; border-bottom: 1px solid var(--rule);
+  }
+  .abstract-panel .for {
+    display: none; margin-bottom: 6px;
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted);
+  }
+  html[data-label="on"] .abstract-panel .for { display: block; }
+  .paper { position: relative; transition: opacity 0.15s; }
+  .paper.dim { opacity: 0.32; }
+  .paper.open { border-bottom-color: transparent; }
+  .paper.open::before, .abstract-panel::before {
+    content: ""; position: absolute; left: -16px; width: 2px; background: var(--ink);
+  }
+  .paper.open::before { top: 21px; bottom: -1px; }
+  .abstract-panel::before { top: 0; bottom: 21px; }
+  .paper.open.open-right::before, .abstract-panel[data-side="right"]::before { left: auto; right: -16px; }
+  html[data-bar="off"] .paper.open::before, html[data-bar="off"] .abstract-panel::before { display: none; }
+  .mock button.on { font-weight: 600; text-decoration: underline; }
+  .desc { margin-top: 6px; font-size: 15.5px; color: var(--text); }
+
+  .progress { padding-top: 22px; }
+  .progress h4 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .wip { padding: 12px 0 14px; border-bottom: 1px solid var(--rule); align-self: stretch; }
+  .wip-title { color: var(--ink); font-weight: 600; line-height: 1.35; }
+
+  footer { color: var(--muted); font-size: 14px; padding: 36px 0 48px; }
+
+  /* Mockup-only control */
+  .mock {
+    position: fixed; right: 14px; bottom: 14px; z-index: 20;
+    background: #fff; border: 1px solid var(--rule); padding: 8px 10px;
+    font: 13px/1.3 "Segoe UI", system-ui, sans-serif; color: var(--muted);
+  }
+  .mock button { font: inherit; margin-left: 6px; cursor: pointer; }
+
+  @media (max-width: 760px) {
+    .bar { position: static; }
+    html { scroll-padding-top: 12px; }
+    .about { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+    .side { order: -1; display: flex; gap: 16px; align-items: flex-start; }
+    .photo { width: 84px; height: 84px; margin: 0; flex: none; }
+    .papers { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- ─── Navigation ─────────────────────────────────────── -->
-  <nav id="nav">
-    <div class="nav-inner">
-      <a href="#top" class="nav-name">Moctar Aboubacar</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#cv">CV</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+<header class="bar">
+  <div class="wrap">
+    <span class="name">Moctar Aboubacar</span>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#working-papers">Working papers</a>
+      <a href="#methods-notes">Methods notes</a>
+      <a href="#reports">Reports</a>
+      <!-- <a href="cv.pdf">CV</a> -->
+    </nav>
+  </div>
+</header>
 
-  <!-- ─── Hero ───────────────────────────────────────────── -->
-  <div id="top" class="hero">
-    <p class="hero-eyebrow">Food Security &amp; Nutrition Analysis · WFP · Nairobi</p>
-    <h1>Moctar Aboubacar</h1>
-    <p class="hero-subtitle">
-      I build data evidence for humanitarian response — food security assessments,
-      vulnerability analysis, and data products across Eastern and Southern Africa.
-    </p>
-    <div class="hero-links">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="https://github.com/MoctarAboubacar" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+<main class="wrap">
+
+  <div class="about" id="about">
+    <div>
+      <p>I am the Head of Food Security and Nutrition Analysis at the World Food Programme's Regional Office for Eastern and Southern Africa, based in Nairobi. I lead a team that oversees WFP's analytical portfolio across 21 countries, from emergency operations such as Sudan and the Democratic Republic of the Congo to more stable contexts such as Kenya and Zambia. We support WFP's operations and policy engagement across the region by helping country offices estimate food security needs, target humanitarian and development programmes, and monitor economic, conflict and climate conditions.</p>
+      <p>My research grows out of this work. I am most interested in the gap between what we measure and what we know about welfare and food security in low- and middle-income countries. I am also interested in the economics of households facing extreme deprivation and food insecurity in protracted crises. In this work I draw mainly on hierarchical modelling, spatial econometrics and latent variable models.</p>
+      <p>Before my current position I was WFP's Head of Research, Assessment, Monitoring and Evaluation in Afghanistan, and I previously worked in Thailand, Nepal, Sudan, Italy, Rwanda and South Korea. I love learning languages, and I am working on speaking better Korean, Chinese and Japanese.</p>
     </div>
+    <aside class="side">
+      <!-- <img class="photo" src="photo.jpg" alt="Moctar Aboubacar"> -->
+      <div>
+        <div class="role">World Food Programme<br>Nairobi</div>
+        <ul>
+          <li><a href="mailto:moctar.aboubacar@wfp.org">Email</a></li>
+          <!-- <li><a href="cv.pdf">CV</a></li> -->
+        </ul>
+      </div>
+    </aside>
   </div>
 
-  <!-- ─── About ──────────────────────────────────────────── -->
-  <section id="about">
-    <p class="section-label">About</p>
-    <h2>Background</h2>
-    <!-- EDIT BIO: update the paragraph text below -->
-    <div class="about-text">
-      <p>
-        I am Regional Head of Food Security and Nutrition Analysis for Eastern and Southern Africa at the World Food Programme,
-        based in Nairobi. My work centres on food security evidence — supporting WFP country
-        offices across 20 countries with assessments, analysis, and the data products that
-        inform humanitarian response.
-      </p>
-      <p>
-        My methods range from household survey analysis and IPC food security classifications
-        to geospatial vulnerability mapping and causal inference techniques. I work primarily
-        in R and Python, and I believe rigorous, reproducible analysis is the foundation of
-        effective humanitarian action.
-      </p>
+  <section id="working-papers">
+    <h2>Working papers</h2>
+    <div class="papers">
+      <article class="paper">
+        <h3>Enumerator Effects and the Precision of Food Security Estimates in South Sudan</h3>
+        <div class="meta">November 2026</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/enumerator_effects_south_sudan.pdf">PDF</a></div>
+        <div class="abstract" hidden>Household food security surveys are central instruments in guiding humanitarian interventions, from estimating overall levels of need to targeting and prioritizing interventions. While conventional precision estimates for these surveys account for a complex design usually featuring geographic clustering, they rarely account for correlated enumerator error, whose impact on the precision of food security indicators remains poorly understood. Using a recent national food security assessment in South Sudan, we estimate cross-classified hierarchical models to decompose enumerator-specific variance components and estimate the magnitude of enumerator effects. We find that these are substantial, with intraclass correlations of 0.34 for the Food Consumption Score (FCS) and 0.46 for the reduced Coping Strategies Index (rCSI). County-level standard errors increase by a median factor of 2.5-2.8 when accounting for enumerator effects. These results could also substantially affect area-level food security classifications: the number of Counties confidently classified relative to the worst-off 20-percent benchmark of the IPC Reference Table falls from 51 to 23 for FCS Poor and from 61 to 21 for rCSI &ge; 19. These findings suggest that conventional inference for food security assessments may be substantially overstating precision. Increasing the number of enumerators per stratum as well as improving enumerator training and field quality assurance have the potential to greatly improve the precision of food security estimates.</div>
+      </article>
+      <article class="paper">
+        <h3>Divergent Neighbors: A Paired-Area Approach to Analyzing Food Security for Resilience Targeting</h3>
+        <div class="meta">with Virginia Leape · April 2026</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/divergent_neighbors.pdf">PDF</a></div>
+        <div class="abstract" hidden>Current approaches to resilience targeting assess locations in isolation. This paper proposes a relational alternative: identifying pairs of similar neighboring areas that nonetheless show persistent divergence in food security outcomes. Applied across 13 countries using IPC/Cadre Harmonise data from 2020 to 2024, the method identifies persistently divergent pairs in every country studied, with 76 percent of divergent pair-years falling at the Phase 2&ndash;Phase 3 boundary where humanitarian programming priorities shift. Examining what drives divergence within these pairs reveals that the measurable constraints vary markedly across contexts but cluster into recognizable profiles: conflict-driven, agricultural-structural, economic exclusion, and service-provision gaps. These profiles could map onto distinct resilience programming approaches, from market access infrastructure for remoteness-driven divergence to conflict-sensitive livelihoods where insecurity separates otherwise similar neighbors. This approach complements resilience targeting by adding a spatial-relational layer that identifies not just where food insecurity is severe, but what separates worse-off areas from their better-off neighbors.</div>
+      </article>
+      <article class="paper">
+        <h3>The Green Inside the Red: Spatial Heterogeneity and Resilience Targeting in Afghanistan, 2022&ndash;2024</h3>
+        <div class="meta">with Virginia Leape · March 2026</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/green_inside_the_red.pdf">PDF</a></div>
+        <div class="abstract" hidden>This analysis uses the case of Afghanistan from 2022 to 2024 to examine two limitations of area-level food security classifications for resilience targeting. First, using small area estimation, we disaggregate provincial food security measures to the district level and measure within-province heterogeneity, identifying areas with better relative performance within larger areas of high food insecurity. Second, we overlay a composite measure of rural livelihoods viability and examine how it differs from both district food security and the Integrated Context Analysis (ICA) used for programme targeting. The core finding is that meaningful "green inside the red" exists: areas of relatively higher food security and higher rural livelihoods potential sitting within provinces classified as highly food insecure. These anchor points are candidates for resilience programming that could reduce future humanitarian need.</div>
+      </article>
+      <article class="paper">
+        <h3>Is Food Insecurity a Place Problem or a Household Problem? Evidence from South Sudan</h3>
+        <div class="meta">November 2025</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/place_or_household_south_sudan.pdf">PDF</a></div>
+        <div class="abstract" hidden>Food insecurity in South Sudan is severe and spatially heterogeneous. But how much of that heterogeneity is attributable to where households live versus idiosyncratic household characteristics? This paper uses hierarchical modelling to decompose the variance in Food Consumption Scores from the 2025 Food Security and Nutrition Monitoring Survey. We find an intraclass correlation of about 0.28, indicating that approximately 28% of all variation in food security outcomes is attributable to differences between clusters, a strong signal of geographic clustering. Furthermore conditioning on household food expenditure reduces the between-Boma variance by only 11%, suggesting that the geographic effect is largely independent of income and cannot be attributed to the spatial clustering of poverty alone. Mapping of the residual geographic effect after conditioning on expenditure identifies counties where the income-to-food-security transmission mechanism may be structurally broken. These findings have direct implications for the design of humanitarian food assistance: place-based targeting of food assistance in South Sudan is not only operationally efficient but empirically justified, while in many areas the effectiveness or efficiency of cash transfers may require additional examination; in still others community-level interventions to identify and address structural barriers to food consumption may be considered.</div>
+      </article>
+      <article class="paper">
+        <h3>From Disagreement to Dissent: A Latent Trait Model of the Propensity for Workplace Activism</h3>
+        <div class="meta">October 2025</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/from_disagreement_to_dissent.pdf">PDF</a></div>
+        <div class="abstract" hidden>Are people likely to take action in the workplace when their employer's values are out of step with their own? Can we know when someone is likely to tip from silent disagreement to active dissent? This analysis uses Item Response Theory to attempt an answer to these questions. The propensity to workplace activism is tested in a set of 12 questions using Rasch scale modelling to estimate by-person scores and by-item difficulties. Fitted to a sample of 337 full-time employees from various countries around the world, the items are clearly ordered from internal actions (including joining an interest group at work others have started), to costly actions, mostly taken in public under one's own name. These two groups are clearly separated, as the step between the two sets of questions is the largest gap on the scale. The gap between holding a conviction and being willing to act on it is also large: 82 per cent of respondents say activism is a legitimate way to change an organisation, while about half of those would join a protest or speak to the press. The ordering is also stable under a less restrictive two-parameter model, whose person scores are nearly identical. The scale's items are likely not sufficiently 'difficult' as 15.5 per cent of respondents indicate agreement with all questions. No relevant predictors of these scores (demographic, work experience or sector-based) were detected. Workplace activism likely has all its work ahead of it bringing people from passive discontent to active dissent.</div>
+      </article>
+      <article class="paper">
+        <h3>Measuring Food Insecurity in Afghanistan: Evidence from Latent Variable Analysis of Household Survey Indicators</h3>
+        <div class="meta">July 2024</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/measuring_food_insecurity_afghanistan.pdf">PDF</a></div>
+        <div class="abstract" hidden>Food insecurity is a multidimensional and unobservable construct that is commonly assessed using a set of partially overlapping indicators. Using data from the 2023 Afghanistan Agriculture and Food Security Monitoring System survey, this paper examines the latent structure underlying commonly used food security measures, including food consumption, dietary diversity, food-based coping, and household hunger-based indicators. Exploratory factor analysis applied at the item level reveals that these measures capture multiple distinct dimensions of food insecurity rather than a single continuum, with substantial heterogeneity also observed within indicators. Relating extracted latent factors to existing composite measures highlights important implications for indicator selection, triangulation, and targeting in food security monitoring and humanitarian response.</div>
+      </article>
+      <article class="paper">
+        <h3>Note on Measuring the Gender Pay Gap in International Development: Evidence from One Office</h3>
+        <div class="meta">2019</div>
+        <div class="actions"><button type="button" aria-expanded="false">Abstract</button><a href="papers/gender_pay_gap_note.pdf">PDF</a></div>
+        <div class="abstract" hidden>Are women in international development organizations paid less than men doing the same job? This note uses 2019 staff cost data for one office of an international humanitarian agency, covering 128 staff of whom 33 percent are women, to ask whether women are systematically underpaid once seniority and contract type are taken into account. A first specification with seniority entered as a linear rank gives a gap of about 6 percent. That estimate does not hold up: among national staff compared within the same grade, the estimated difference is 0.6 percent and cannot be distinguished from zero, although with a sample of this size gaps of up to about 5 percent in either direction cannot be ruled out. The clearer differences are in where women work. Women make up 13 percent of staff in technical units against 45 percent elsewhere in the office, and half of the small group on the most precarious national contract. Pay is measured as budgeted staff cost, and the data cannot show whether women are hired at grades below their experience.</div>
+      </article>
     </div>
-  </section>
 
-  <!-- ─── Projects ───────────────────────────────────────── -->
-  <section id="projects">
-    <p class="section-label">Work</p>
-    <h2>Selected Projects</h2>
-    <div class="projects-grid">
-
-      <!-- CARD TEMPLATE (copy this block to add a project):
-      <article class="card">
-        <span class="card-tag tag-r">R</span>
-        <h3>Project Title</h3>
-        <p>One sentence description of what this project does and why it matters.</p>
-        <a href="https://github.com/MoctarAboubacar/REPO-NAME" target="_blank" rel="noopener" class="card-link">View on GitHub</a>
-      </article>
-      -->
-
-      <article class="card">
-        <span class="card-tag tag-r">R</span>
-        <h3>Welfare Impact Among South Sudan Refugees</h3>
-        <p>
-          Propensity score matching to estimate the causal effect of general food distribution
-          on overall welfare outcomes among refugee populations in South Sudan.
-        </p>
-        <a href="https://github.com/MoctarAboubacar/south-sudan-welfare-targeting" target="_blank" rel="noopener" class="card-link">View on GitHub</a>
-      </article>
-
-      <article class="card">
-        <span class="card-tag tag-r">R</span>
-        <h3>National Food Security Vulnerability Index — Nepal</h3>
-        <p>
-          Building a composite national vulnerability index to identify food-insecure
-          districts in Nepal, combining household survey data with structural indicators.
-        </p>
-        <a href="https://github.com/MoctarAboubacar/vulnerability_index" target="_blank" rel="noopener" class="card-link">View on GitHub</a>
-      </article>
-
-      <article class="card">
-        <span class="card-tag tag-r">R</span>
-        <h3>Gender Pay Gap in the Humanitarian Sector</h3>
-        <p>
-          Analysing humanitarian worker compensation data to test for consistent gender-based
-          pay disparities and advance explanatory hypotheses for observed differences.
-        </p>
-        <a href="https://github.com/MoctarAboubacar/Measuring_gender_gap" target="_blank" rel="noopener" class="card-link">View on GitHub</a>
-      </article>
-
-      <article class="card">
-        <span class="card-tag tag-html">HTML · R</span>
-        <h3>Geospatial Vulnerability Clustering — Nepal</h3>
-        <p>
-          Cluster analysis of geospatial vulnerability indicators in Nepal, combining
-          OSM data, household survey outputs, and spatial statistics to map risk zones.
-        </p>
-        <a href="https://github.com/MoctarAboubacar/nepal-geospatial-vulnerability" target="_blank" rel="noopener" class="card-link">View on GitHub</a>
-      </article>
-
-      <article class="card">
-        <span class="card-tag tag-html">HTML · R</span>
-        <h3>Spatial Autocorrelation in Housing by Race — Harris County</h3>
-        <p>
-          Moran's I and local spatial autocorrelation analysis of racial residential
-          segregation patterns in Harris County, Texas using census tract data.
-        </p>
-        <a href="https://github.com/MoctarAboubacar/spatial_autocorrelation_texas" target="_blank" rel="noopener" class="card-link">View on GitHub</a>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ─── CV ─────────────────────────────────────────────── -->
-  <section id="cv">
-    <p class="section-label">CV</p>
-    <h2>Curriculum Vitae</h2>
-    <div class="cv-inner">
-      <div class="cv-text">
-        <!-- EDIT CV: replace the button below with:
-             <a href="cv/moctar-aboubacar-cv.pdf" download class="btn btn-primary">Download CV (PDF)</a>
-             after adding your CV file to a cv/ folder in this repo. -->
-        <p>A full CV is available on request.</p>
-        <p class="cv-note">PDF download coming soon.</p>
+    <div class="progress">
+      <h4>In progress</h4>
+      <div class="papers">
+        <div class="wip">
+          <div class="wip-title">Hidden Clusters: Enumerator Effects in Food Security Surveys across Humanitarian Crises</div>
+          <div class="meta">Extends the South Sudan analysis to surveys in Somalia, the Democratic Republic of the Congo and Afghanistan.</div>
+        </div>
+        <div class="wip">
+          <div class="wip-title">Do Food Security Indicators Measure the Same Things Across Countries?</div>
+          <div class="meta">Latent structure and measurement invariance of FCS, HDDS, rCSI and HHS in Ethiopia, Somalia and South Sudan.</div>
+        </div>
       </div>
-      <button class="btn btn-disabled" disabled aria-disabled="true">Download CV — coming soon</button>
     </div>
   </section>
 
-  <!-- ─── Footer / Contact ────────────────────────────────── -->
-  <footer id="contact">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <strong>Moctar Aboubacar</strong><br />
-        World Food Programme · Nairobi, Kenya
-      </div>
-      <ul class="footer-links">
-        <li><a href="mailto:moctar.aboubacar@gmail.com">Email</a></li>
-        <li><a href="https://github.com/MoctarAboubacar" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
+  <section id="methods-notes">
+    <h2>Methods notes</h2>
+    <p class="note">Worked implementations of a method on real data, with the code shown alongside the results.</p>
+    <div class="papers">
+      <article class="paper">
+        <h3>Methods in Spatial Smoothing for Food Security Interpolation: Using Ethiopia's 2024 FSNMS</h3>
+        <div class="meta">May 2026</div>
+        <div class="desc">Interpolates household food consumption below the level a survey was designed for, using only its GPS points. Compares inverse distance weighting with ordinary kriging, with cross-validation and a check against the survey's own estimates.</div>
+        <div class="actions"><a href="papers/spatial_smoothing_ethiopia.pdf">PDF</a></div>
+      </article>
+      <article class="paper">
+        <h3>Identifying Spatial Clusters for Geographic Targeting: Local Indicators of Spatial Autocorrelation</h3>
+        <div class="meta">August 2020</div>
+        <div class="desc">Global and local Moran's I to find statistically significant clusters and outliers across census tracts in Harris County, Texas.</div>
+        <div class="actions"><a href="notes/spatial_clusters_lisa.html">Read</a></div>
+      </article>
+      <article class="paper">
+        <h3>Probability Sampling for Phone Interviews in COVID-19 Times</h3>
+        <div class="meta">April 2020</div>
+        <div class="desc">A random digit dial design for remote household surveys in Nepal, with sample allocation by reporting domain.</div>
+        <div class="actions"><a href="notes/phone_survey_sampling.html">Read</a></div>
+      </article>
+      <article class="paper">
+        <h3>Geospatial Explorations of Vulnerability in Nepal: OpenStreetMap Access Measures and Cluster Analysis</h3>
+        <div class="meta">February 2020</div>
+        <div class="desc">Builds infrastructure access measures from OpenStreetMap, joins them to small area poverty estimates, and groups municipalities into vulnerability types with cluster analysis.</div>
+        <div class="actions"><a href="notes/nepal_vulnerability_part1_osm.html">Part 1</a><a href="notes/nepal_vulnerability_part2_clustering.html">Part 2</a></div>
+      </article>
+      <article class="paper">
+        <h3>Constrained Optimization for Resource Allocation in Flood Response: Nepal, 2019</h3>
+        <div class="meta">January 2020</div>
+        <div class="desc">Linear programming to allocate fortified blended food across flood-affected wards under supply and ration constraints.</div>
+        <div class="actions"><a href="notes/nepal_flood_allocation.html">Read</a></div>
+      </article>
     </div>
-  </footer>
+  </section>
 
-  <!-- ─── Nav scroll effect ───────────────────────────────── -->
-  <script>
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
-  </script>
+  <section id="reports">
+    <h2>Reports</h2>
+    <div class="papers">
+      <article class="paper">
+        <h3>Impact of the Middle East Crisis on Food Security in Somalia</h3>
+        <div class="meta">World Food Programme · May 2026</div>
+        <div class="desc">Traces how the Middle East crisis reaches Somalia through fuel and food prices, humanitarian logistics, the macroeconomy and livelihoods, and projects its effect on the number of people facing acute food insecurity.</div>
+        <div class="actions"><a href="https://docs.wfp.org/api/documents/WFP-0000174470/download/">PDF</a></div>
+      </article>
+      <article class="paper">
+        <h3>Nepal COVID-19 Economic Vulnerability Index: Overview and Technical Guidance</h3>
+        <div class="meta">World Food Programme · July 2020</div>
+        <div class="desc">A composite index of economic vulnerability to COVID-19 at municipality, district and within-province level, used to target municipalities for nutrition and livelihoods programming during the COVID-19 pandemic.</div>
+        <div class="actions"><a href="reports/nepal_covid19_economic_vulnerability_index.pdf">PDF</a></div>
+      </article>
+    </div>
+  </section>
 
+  <footer>The views expressed on this page and in the papers listed here are my own and do not necessarily reflect those of the World Food Programme.</footer>
+</main>
+
+
+
+
+<script>
+  var root = document.documentElement;
+  function closeAll() {
+    document.querySelectorAll('.abstract-panel').forEach(function (p) { p.remove(); });
+    document.querySelectorAll('.actions button').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+    document.querySelectorAll('.paper.open, .paper.dim').forEach(function (x) { x.classList.remove('open', 'open-right', 'dim'); });
+  }
+  document.querySelectorAll('.actions button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var art = b.closest('.paper'), grid = art.parentElement;
+      var wasOpen = b.getAttribute('aria-expanded') === 'true';
+      closeAll();
+      if (wasOpen) return;
+      var items = Array.prototype.slice.call(grid.querySelectorAll(':scope > .paper'));
+      var i = items.indexOf(art);
+      var twoCol = window.matchMedia('(min-width: 761px)').matches;
+      var right = twoCol && i % 2 === 1;
+      var neighbour = twoCol ? items[right ? i - 1 : i + 1] : null;
+      var rowEnd = (!right && neighbour) ? neighbour : art;
+
+      var panel = document.createElement('div');
+      panel.className = 'abstract-panel';
+      panel.setAttribute('data-side', right ? 'right' : 'left');
+      panel.innerHTML = art.querySelector('.abstract').innerHTML;
+      var label = document.createElement('span');
+      label.className = 'for';
+      label.textContent = 'Abstract \u00b7 ' + art.querySelector('h3').textContent;
+      panel.insertBefore(label, panel.firstChild);
+
+      art.classList.add('open');
+      if (right) art.classList.add('open-right');
+      if (neighbour) neighbour.classList.add('dim');
+      rowEnd.after(panel);
+      b.setAttribute('aria-expanded', 'true');
+    });
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAll(); });
+  document.querySelectorAll('.mock button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-' + b.dataset.k, b.dataset.v);
+      document.querySelectorAll('.mock button[data-k="' + b.dataset.k + '"]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
 </body>
 </html>
